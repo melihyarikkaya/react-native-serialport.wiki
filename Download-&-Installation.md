@@ -10,14 +10,14 @@
   - Add `import com.reactlibrary.RNSerialportPackage;` to the imports at the top of the file
   - Add `new RNSerialportPackage()` to the list returned by the `getPackages()` method
 2. Append the following lines to `android/settings.gradle`:
-  	```
-  	include ':react-native-serialport'
-  	project(':react-native-serialport').projectDir = new File(rootProject.projectDir,  
-        '../node_modules/react-native-serialport/android')
-  	```
+  ```
+  include ':react-native-serialport'
+  project(':react-native-serialport').projectDir = new File(rootProject.projectDir,  
+  '../node_modules/react-native-serialport/android')
+  ```
 3. Insert the following lines inside the dependencies block in `android/app/build.gradle`:
-  	```
-      implementation project(':react-native-serialport')
-  	```
+```
+implementation project(':react-native-serialport')
+```
 
  
