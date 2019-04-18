@@ -65,21 +65,23 @@ export default class App extends Component<Props> {
 
   onUsbDetached() { console.log("Usb Detached") }
 
-  onError(error) { console.log("Code: " + error.errorCode + " Message:  +error.errorMessage)}
+  onError(error) { console.log("Code: " + error.errorCode + " Message: " + error.errorMessage)}
 
-  onConnectedDevice() {alert('Connected')}
+  onConnectedDevice() { console.log("Connected") }
 
-  onDisconnectedDevice() {alert('Disconnected')}
+  onDisconnectedDevice() { console.log("Disconnected") }
 
-  onServiceStarted() {
-    alert('Service started')
-    this._getDeviceList()
+  onServiceStarted(response) {
+    //returns usb status when service started
+    if(response.deviceAttached) { 
+      this.onDeviceAttached();
+    }
   }
 
-  onServiceStopped() {alert('Service stopped')}
+  onServiceStopped() { console.log("Service stopped") }
 
   onReadData(data) {
-   alert(data.payload)
+   console.log(data.payload)
   }
 
   /* END Listener Methods */
