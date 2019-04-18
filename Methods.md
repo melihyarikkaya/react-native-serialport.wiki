@@ -7,7 +7,7 @@ Params:
 
 |TYPE|REQUIRED|
 | - | - |
-| number  | yes  |
+| number  | yes for call  |
 
 ```javascript
 import { definitions } from "react-native-serialport
@@ -30,8 +30,42 @@ Params:
 
 |TYPE|REQUIRED|
 | - | - |
-| number  | yes  |
+| number  | yes for call |
 
 ```javascript
 RNSerialport.setInterface(1)
+```
+
+***
+
+### setDriver
+ _Changes the driver_
+> Default: AUTO
+
+Params:
+
+|TYPE|REQUIRED|
+| - | - |
+| string  | yes for call|
+
+```javascript
+import { definitions } from "react-native-serialport
+RNSerialport.setDriver(definitions.DRIVER_TYPES.AUTO)
+```
+
+***
+
+### setDataBit
+ _Changes the data bit_
+> Default: DATA_BITS_8
+
+Params:
+
+|TYPE|REQUIRED|
+| - | - |
+| number  | yes for call  |
+
+```javascript
+import { definitions } from "react-native-serialport
+RNSerialport.setDataBit(definitions.DATA_BITS.DATA_BITS_8)
 ```
