@@ -65,15 +65,15 @@ export default class App extends Component<Props> {
 
   /* BEGIN Listener Methods */
 
-  onUsbAttached() { console.log("Usb Attached"); }
+  onDeviceAttached() { console.log("Device Attached"); }
 
-  onUsbDetached() { console.log("Usb Detached") }
+  onDeviceDetached() { console.log("Device Detached") }
 
   onError(error) { console.log("Code: " + error.errorCode + " Message: " + error.errorMessage)}
 
-  onConnectedDevice() { console.log("Connected") }
+  onConnected() { console.log("Connected") }
 
-  onDisconnectedDevice() { console.log("Disconnected") }
+  onDisconnected() { console.log("Disconnected") }
 
   onServiceStarted(response) {
     //returns usb status when service started
