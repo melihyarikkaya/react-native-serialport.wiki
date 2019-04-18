@@ -1,0 +1,88 @@
+### Should be see for to open the connection when the service is started or the usb device is attached.
+
+```javascript
+import { DeviceEventEmitter } from "react-native";
+import { RNSerialport, definitions, actions } from "react-native-serialport";
+
+export default class App extends Component<Props> {
+
+  componentDidMount() {
+    DeviceEventEmitter.addListener(
+      actions.ON_SERVICE_STARTED,
+      this.onServiceStarted,
+      this
+    );
+    DeviceEventEmitter.addListener(
+      actions.ON_SERVICE_STOPPED,
+      this.onServiceStopped,
+      this
+    );
+    DeviceEventEmitter.addListener(
+      actions.ON_DEVICE_ATTACHED,
+      this.onDeviceAttached,
+      this
+    );
+    DeviceEventEmitter.addListener(
+      actions.ON_DEVICE_DETACHED,
+      this.onDeviceDetached,
+      this
+    );
+    DeviceEventEmitter.addListener(
+      actions.ON_ERROR,
+      this.onError,
+      this
+    );
+    DeviceEventEmitter.addListener(
+      actions.ON_CONNECTED,
+      this.onConnected,
+      this
+    );
+    DeviceEventEmitter.addListener(
+      actions.ON_DISCONNECTED,
+      this.onDisconnected,
+      this
+    );
+    DeviceEventEmitter.addListener(
+      actions.ON_READ_DATA,
+      this.onReadData,
+      this
+    );
+    RNSerialport.setInterface(-1); //default -1
+    RNSerialport.setReturnedDataType(definitions.RETURNED_DATA_TYPES.HEXSTRING); //default INT ARRAY
+    RNSerialport.setAutoConnectBaudRate(9600)
+    RNSerialport.setAutoConnect(true) // must be true for auto connect
+    RNSerialport.startUsbService(); //start usb listener
+  }
+
+  componentWillUnmount() {
+    RNSerialport.stopUsbService(); // must be before removeAllListeners();
+    DeviceEventEmitter.removeAllListeners();
+  }
+
+  /* BEGIN Listener Methods */
+
+  onUsbAttached() { console.log("Usb Attached"); }
+
+  onUsbDetached() { console.log("Usb Detached") }
+
+  onError(error) { console.log("Code: " + error.errorCode + " Message:  +error.errorMessage)}
+
+  onConnectedDevice() {alert('Connected')}
+
+  onDisconnectedDevice() {alert('Disconnected')}
+
+  onServiceStarted() {
+    alert('Service started')
+    this._getDeviceList()
+  }
+
+  onServiceStopped() {alert('Service stopped')}
+
+  onReadData(data) {
+   alert(data.payload)
+  }
+
+  /* END Listener Methods */
+
+}
+```
