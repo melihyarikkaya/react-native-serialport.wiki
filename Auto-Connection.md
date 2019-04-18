@@ -2,7 +2,11 @@
 
 ```javascript
 import { DeviceEventEmitter } from "react-native";
-import { RNSerialport, definitions, actions } from "react-native-serialport";
+import { 
+  RNSerialport,
+  definitions,
+  actions 
+} from "react-native-serialport";
 
 export default class App extends Component<Props> {
 
