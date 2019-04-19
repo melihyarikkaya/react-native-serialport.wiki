@@ -1,4 +1,3 @@
-## Methods
 ### setReturnedDataType
  _Changes the data type in "ON_READ_DATA" event_
 > Default: INTARRAY
@@ -152,7 +151,6 @@ Params:
 | number  | yes for call  |
 
 ```javascript
-import { definitions } from "react-native-serialport"
 RNSerialport.setAutoConnectBaudRate(115200)
 ```
 
@@ -169,6 +167,125 @@ Params:
 | boolean  | yes for call  |
 
 ```javascript
-import { definitions } from "react-native-serialport"
 RNSerialport.setAutoConnect(true)
+```
+
+***
+
+### startUsbService
+ 
+ _Starts the service and usb broadcast receivers_
+
+No Params
+
+```javascript
+RNSerialport.startUsbService()
+```
+
+***
+
+### stopUsbService
+ 
+ _Stops the service and usb broadcast receivers_
+
+No Params
+
+```javascript
+RNSerialport.stopUsbService()
+```
+
+***
+
+### getDeviceList
+
+ _Receives device list_
+
+ Params: 
+
+|TYPE|REQUIRED|
+| - | - |
+| callback: fn | yes for call  |
+
+```javascript
+RNSerialport.getDeviceList((response) => {
+  if(!response.status) {
+    response.log("Error from getDeviceList()", response.errorCode + " " + response.errorMessage)
+    return;
+  }
+  console.log(response.devices)//list
+});
+```
+
+***
+
+### connectDevice
+ _Use to manual connection_
+
+  Params: 
+
+|Name|TYPE|REQUIRED|
+| - | - | - |
+| deviceName | string | yes for call  |
+| baudRate | number | yes for call  |
+
+```javascript
+RNSerialport.connectDevice("deviceName", 9600);
+```
+
+***
+
+### isOpen
+ _Returns connection status_
+
+ Params: 
+
+|Name|TYPE|REQUIRED|
+| - | - | - |
+| callback | function | yes for call  |
+
+```javascript
+RNSerialport.isOpen((status /* boolean */) => {
+  if(status) {
+    console.log("Is open?", "yes");
+  } else {
+    console.log("Is open?", "no");
+  }
+})
+```
+
+***
+
+### isSupported
+ _Returns support status_
+
+ Params: 
+
+|Name|TYPE|REQUIRED|
+| - | - | - |
+| deviceName | string | yes for call  |
+
+```javascript
+//1st way
+try {
+  const isSupported = await RNSerialport.isSupported("deviceName");
+
+  if(isSupported)
+    console.log("Is supported?", "yes")
+  else
+    console.log("Is supported?", "no");
+    
+} catch(err) {
+
+}
+
+//2st way
+RNSerialport.isSupported("deviceName").then(status => {
+  if(isSupported) {
+    console.log("Is supported?", "yes");
+  } else {
+    console.log("Is supported?", "no");
+  }
+}).catch(err => {
+  console.log(err);
+});
 ```
