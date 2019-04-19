@@ -1,3 +1,6 @@
+## List
+1. [startUsbService](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#startUsbService)
+
 ### setReturnedDataType
  _Changes the data type in "ON_READ_DATA" event_
 > Default: INTARRAY
@@ -273,7 +276,7 @@ try {
     console.log("Is supported?", "yes")
   else
     console.log("Is supported?", "no");
-    
+
 } catch(err) {
 
 }
@@ -288,4 +291,30 @@ RNSerialport.isSupported("deviceName").then(status => {
 }).catch(err => {
   console.log(err);
 });
+```
+
+***
+
+### writeString
+ _Writes data to serial port_
+
+ |Name|TYPE|REQUIRED|
+| - | - | - |
+| data | string | yes for call  |
+
+```javascript
+RNSerialport.writeString("HELLO");
+```
+
+***
+
+### writeBase64
+ _Writes data to serial port_
+
+ |Name|TYPE|REQUIRED|
+| - | - | - |
+| data | string | yes for call  |
+
+```javascript
+RNSerialport.writeBase64("SEVMTE8=");
 ```
