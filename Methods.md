@@ -4,7 +4,7 @@
 [getDeviceList](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#getDeviceList)  
 [connectDevice](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#connectDevice)  
 [disconnect](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#disconnect)  
-[isOpen](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#isOpen)
+[isOpen](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#isOpen)  
 [isSupported](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#isSupported)  
 [writeString](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeString)  
 [writeBase64](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeBase64)
