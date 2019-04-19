@@ -1,5 +1,183 @@
-## List
-1. [startUsbService](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#startUsbService)
+
+[startUsbService](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#startUsbService)
+[stopUsbService](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#stopUsbService)
+[getDeviceList](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#getDeviceList)
+[connectDevice](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#connectDevice)
+[disconnect](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#disconnect)
+[isOpen](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#isOpen)
+[isSupported](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#isSupported)
+[writeString](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeString)
+[writeBase64](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeBase64)
+
+#### Setter Methods
+
+[setReturnedDataType](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#setReturnedDataType)
+[setDriver](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#setDriver)
+[setInterface](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#setInterface)
+[setAutoConnect](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#setAutoConnect)
+[setAutoConnectBaudRate](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#setAutoConnectBaudRate)
+[setDataBit](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#setDataBit)
+[setStopBit](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#setStopBit)
+[setParity](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#setParity)
+[setFlowControl](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#setFlowControl)
+[loadDefaultConnectionSetting](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#loadDefaultConnectionSetting)
+
+### startUsbService
+ 
+ _Starts the service and usb broadcast receivers_
+
+No Params
+
+```javascript
+RNSerialport.startUsbService()
+```
+
+***
+
+### stopUsbService
+ 
+ _Stops the service and usb broadcast receivers_
+
+No Params
+
+```javascript
+RNSerialport.stopUsbService()
+```
+
+***
+
+### getDeviceList
+
+ _Receives device list_
+
+ Params: 
+
+|TYPE|REQUIRED|
+| - | - |
+| callback: fn | yes for call  |
+
+```javascript
+RNSerialport.getDeviceList((response) => {
+  if(!response.status) {
+    response.log("Error from getDeviceList()", response.errorCode + " " + response.errorMessage)
+    return;
+  }
+  console.log(response.devices)//list
+});
+```
+
+***
+
+### connectDevice
+ _Use to manual connection_
+
+  Params: 
+
+|Name|TYPE|REQUIRED|
+| - | - | - |
+| deviceName | string | yes for call  |
+| baudRate | number | yes for call  |
+
+```javascript
+RNSerialport.connectDevice("deviceName", 9600);
+```
+
+***
+
+### disconnect
+ _Closes the connection_
+
+ No Params
+
+```javascript
+RNSerialport.disconnect()
+```
+
+***
+
+### isOpen
+ _Returns connection status_
+
+ Params: 
+
+|Name|TYPE|REQUIRED|
+| - | - | - |
+| callback | function | yes for call  |
+
+```javascript
+RNSerialport.isOpen((status /* boolean */) => {
+  if(status) {
+    console.log("Is open?", "yes");
+  } else {
+    console.log("Is open?", "no");
+  }
+})
+```
+
+***
+
+### isSupported
+ _Returns support status_
+
+ Params: 
+
+|Name|TYPE|REQUIRED|
+| - | - | - |
+| deviceName | string | yes for call  |
+
+```javascript
+//1st way
+try {
+  const isSupported = await RNSerialport.isSupported("deviceName");
+
+  if(isSupported)
+    console.log("Is supported?", "yes")
+  else
+    console.log("Is supported?", "no");
+
+} catch(err) {
+
+}
+
+//2st way
+RNSerialport.isSupported("deviceName").then(status => {
+  if(isSupported) {
+    console.log("Is supported?", "yes");
+  } else {
+    console.log("Is supported?", "no");
+  }
+}).catch(err => {
+  console.log(err);
+});
+```
+
+***
+
+### writeString
+ _Writes data to serial port_
+
+ |Name|TYPE|REQUIRED|
+| - | - | - |
+| data | string | yes for call  |
+
+```javascript
+RNSerialport.writeString("HELLO");
+```
+
+***
+
+### writeBase64
+ _Writes data to serial port_
+
+ |Name|TYPE|REQUIRED|
+| - | - | - |
+| data | string | yes for call  |
+
+```javascript
+RNSerialport.writeBase64("SEVMTE8=");
+```
+
+***
 
 ### setReturnedDataType
  _Changes the data type in "ON_READ_DATA" event_
@@ -24,6 +202,23 @@ RNSerialport.setReturnedDataType(
 
 ***
 
+### setDriver
+ _Changes the driver_
+> Default: AUTO
+
+Params:
+
+|TYPE|REQUIRED|
+| - | - |
+| string  | yes for call|
+
+```javascript
+import { definitions } from "react-native-serialport
+RNSerialport.setDriver(definitions.DRIVER_TYPES.AUTO)
+```
+
+***
+
 ### setInterface
  _Changes the serial interface_
 > Default: -1
@@ -40,19 +235,37 @@ RNSerialport.setInterface(1)
 
 ***
 
-### setDriver
- _Changes the driver_
-> Default: AUTO
+### setAutoConnectBaudRate
+  _Changes baud rate to be used on automatic connection_
+ 
+`Used before starting the service.`
+
+> Default: 9600
 
 Params:
 
 |TYPE|REQUIRED|
 | - | - |
-| string  | yes for call|
+| number  | yes for call  |
 
 ```javascript
-import { definitions } from "react-native-serialport
-RNSerialport.setDriver(definitions.DRIVER_TYPES.AUTO)
+RNSerialport.setAutoConnectBaudRate(115200)
+```
+
+***
+
+### setAutoConnect
+ _Turns automatic connection on or off_
+> Default: off
+
+Params:
+
+|TYPE|REQUIRED|
+| - | - |
+| boolean  | yes for call  |
+
+```javascript
+RNSerialport.setAutoConnect(true)
 ```
 
 ***
@@ -139,182 +352,3 @@ RNSerialport.loadDefaultConnectionSetting();
 ```
 
 ***
-
-### setAutoConnectBaudRate
-  _Changes baud rate to be used on automatic connection_
- 
-`Used before starting the service.`
-
-> Default: 9600
-
-Params:
-
-|TYPE|REQUIRED|
-| - | - |
-| number  | yes for call  |
-
-```javascript
-RNSerialport.setAutoConnectBaudRate(115200)
-```
-
-***
-
-### setAutoConnect
- _Turns automatic connection on or off_
-> Default: off
-
-Params:
-
-|TYPE|REQUIRED|
-| - | - |
-| boolean  | yes for call  |
-
-```javascript
-RNSerialport.setAutoConnect(true)
-```
-
-***
-
-### startUsbService
- 
- _Starts the service and usb broadcast receivers_
-
-No Params
-
-```javascript
-RNSerialport.startUsbService()
-```
-
-***
-
-### stopUsbService
- 
- _Stops the service and usb broadcast receivers_
-
-No Params
-
-```javascript
-RNSerialport.stopUsbService()
-```
-
-***
-
-### getDeviceList
-
- _Receives device list_
-
- Params: 
-
-|TYPE|REQUIRED|
-| - | - |
-| callback: fn | yes for call  |
-
-```javascript
-RNSerialport.getDeviceList((response) => {
-  if(!response.status) {
-    response.log("Error from getDeviceList()", response.errorCode + " " + response.errorMessage)
-    return;
-  }
-  console.log(response.devices)//list
-});
-```
-
-***
-
-### connectDevice
- _Use to manual connection_
-
-  Params: 
-
-|Name|TYPE|REQUIRED|
-| - | - | - |
-| deviceName | string | yes for call  |
-| baudRate | number | yes for call  |
-
-```javascript
-RNSerialport.connectDevice("deviceName", 9600);
-```
-
-***
-
-### isOpen
- _Returns connection status_
-
- Params: 
-
-|Name|TYPE|REQUIRED|
-| - | - | - |
-| callback | function | yes for call  |
-
-```javascript
-RNSerialport.isOpen((status /* boolean */) => {
-  if(status) {
-    console.log("Is open?", "yes");
-  } else {
-    console.log("Is open?", "no");
-  }
-})
-```
-
-***
-
-### isSupported
- _Returns support status_
-
- Params: 
-
-|Name|TYPE|REQUIRED|
-| - | - | - |
-| deviceName | string | yes for call  |
-
-```javascript
-//1st way
-try {
-  const isSupported = await RNSerialport.isSupported("deviceName");
-
-  if(isSupported)
-    console.log("Is supported?", "yes")
-  else
-    console.log("Is supported?", "no");
-
-} catch(err) {
-
-}
-
-//2st way
-RNSerialport.isSupported("deviceName").then(status => {
-  if(isSupported) {
-    console.log("Is supported?", "yes");
-  } else {
-    console.log("Is supported?", "no");
-  }
-}).catch(err => {
-  console.log(err);
-});
-```
-
-***
-
-### writeString
- _Writes data to serial port_
-
- |Name|TYPE|REQUIRED|
-| - | - | - |
-| data | string | yes for call  |
-
-```javascript
-RNSerialport.writeString("HELLO");
-```
-
-***
-
-### writeBase64
- _Writes data to serial port_
-
- |Name|TYPE|REQUIRED|
-| - | - | - |
-| data | string | yes for call  |
-
-```javascript
-RNSerialport.writeBase64("SEVMTE8=");
-```
