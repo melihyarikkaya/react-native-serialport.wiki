@@ -69,3 +69,106 @@ Params:
 import { definitions } from "react-native-serialport
 RNSerialport.setDataBit(definitions.DATA_BITS.DATA_BITS_8)
 ```
+
+***
+
+### setStopBit
+ _Changes the stop bit_
+> Default: STOP_BITS_1
+
+Params:
+
+|TYPE|REQUIRED|
+| - | - |
+| number  | yes for call  |
+
+```javascript
+import { definitions } from "react-native-serialport"
+RNSerialport.setStopBit(definitions.STOP_BITS.STOP_BITS_1)
+```
+
+***
+
+### setParity
+ _Changes the parity_
+> Default: PARITY_NONE
+
+Params:
+
+|TYPE|REQUIRED|
+| - | - |
+| number  | yes for call  |
+
+```javascript
+import { definitions } from "react-native-serialport"
+RNSerialport.setParity(definitions.PARITIES.PARITY_NONE)
+```
+
+***
+
+### setFlowControl
+ _Changes the flow control mode_
+ > Default: FLOW_CONTROL_OFF
+
+Params:
+
+|TYPE|REQUIRED|
+| - | - |
+| number  | yes for call  |
+
+```javascript
+import { definitions } from "react-native-serialport"
+RNSerialport.setFlowControl(definitions.FLOW_CONTROLS.FLOW_CONTROL_OFF)
+```
+
+***
+
+### loadDefaultConnectionSetting
+ _Loads the default settings_
+> Defaults:
+> DATA_BIT: DATA_BITS_8  
+> STOP_BIT: STOP_BITS_1  
+> PARITY: PARITY_NONE  
+> FLOW_CONTROL:  FLOW_CONTROL_OFF  
+
+No Params
+```javascript
+RNSerialport.loadDefaultConnectionSetting();
+```
+
+***
+
+### setAutoConnectBaudRate
+  _Changes baud rate to be used on automatic connection_
+ 
+`Used before starting the service.`
+
+> Default: 9600
+
+Params:
+
+|TYPE|REQUIRED|
+| - | - |
+| number  | yes for call  |
+
+```javascript
+import { definitions } from "react-native-serialport"
+RNSerialport.setAutoConnectBaudRate(115200)
+```
+
+***
+
+### setAutoConnect
+ _Turns automatic connection on or off_
+> Default: off
+
+Params:
+
+|TYPE|REQUIRED|
+| - | - |
+| boolean  | yes for call  |
+
+```javascript
+import { definitions } from "react-native-serialport"
+RNSerialport.setAutoConnect(true)
+```
