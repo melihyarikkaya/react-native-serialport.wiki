@@ -7,7 +7,7 @@
 [isOpen](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#isOpen)  
 [isSupported](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#isSupported)  
 [writeString](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeString)  
-[writeBase64](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeBase64)
+[writeBase64](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeBase64)  
 [writeHexString](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeHexString)
 
 #### Setter Methods
