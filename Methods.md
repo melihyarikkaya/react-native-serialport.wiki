@@ -8,6 +8,7 @@
 [isSupported](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#isSupported)  
 [writeString](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeString)  
 [writeBase64](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeBase64)
+[writeHexString](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods/#writeHexString)
 
 #### Setter Methods
 
@@ -175,6 +176,28 @@ RNSerialport.writeString("HELLO");
 
 ```javascript
 RNSerialport.writeBase64("SEVMTE8=");
+```
+
+***
+
+### writeHexString
+ _Writes data to serial port_
+
+ `Note: Make sure the text has a valid hexadecimal number system! Otherwise this does nothing.`
+
+ |Name|TYPE|REQUIRED|
+| - | - | - |
+| data | string | yes for call  |
+
+```javascript
+RNSerialport.writeHexString("0F"); // 1 byte
+RNSerialport.writeHexString("FF0F"); // 2 btye
+RNSerialport.writeHexString("48454C4C4F"); // 5 byte
+
+//The following are not recommended.
+RNSerialport.writeHexString("F");
+RNSerialport.writeHexString("FFF");
+
 ```
 
 ***
