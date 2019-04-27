@@ -179,7 +179,7 @@ class ManualConnection extends Component {
     }
   }
   onServiceStopped() {
-    //this.setState({ servisStarted: false });
+    this.setState({ servisStarted: false });
     Alert.alert("service stopped");
   }
   onDeviceAttached() {
