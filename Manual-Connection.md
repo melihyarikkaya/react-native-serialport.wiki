@@ -124,7 +124,7 @@ class ManualConnection extends Component {
     this.stopUsbListener();
   }
 
-  startUsbListener = async () => {
+  startUsbListener() {
     DeviceEventEmitter.addListener(
       actions.ON_SERVICE_STARTED,
       this.onServiceStarted,
