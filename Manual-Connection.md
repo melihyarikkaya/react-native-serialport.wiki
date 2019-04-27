@@ -47,7 +47,7 @@ componentDidMount() {
   //.
   // Set Your Callback Methods in here
   //.
-  RNSerialport.setReturnedDataType(this.state.returnedDataType);
+  RNSerialport.setReturnedDataType(definitions.RETURNED_DATA_TYPES.HEXSTRING);
   RNSerialport.setAutoConnect(false);
   RNSerialport.startUsbService();
 }
