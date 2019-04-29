@@ -1,4 +1,78 @@
-### Should be see for to open the connection when the service is started or the usb device is attached.
+### Should be see for open the connection when the service is started or the usb device is attached.
+
+**Import Library and Requirements**
+
+```javascript
+import { RNSerialport, definitions, actions } from "react-native-serialport";
+import { DeviceEventEmitter } from "react-native";
+```
+
+**Set Your Callback Methods**
+
+```javascript
+componentDidMount() {
+  DeviceEventEmitter.addListener(
+    actions.ON_SERVICE_STARTED,
+    this.onServiceStarted,
+    this
+  );
+  DeviceEventEmitter.addListener(
+    actions.ON_SERVICE_STOPPED,
+    this.onServiceStopped,
+    this
+  );
+  DeviceEventEmitter.addListener(
+    actions.ON_DEVICE_ATTACHED,
+    this.onDeviceAttached,
+    this
+  );
+  DeviceEventEmitter.addListener(
+    actions.ON_DEVICE_DETACHED,
+    this.onDeviceDetached,
+    this
+  );
+  DeviceEventEmitter.addListener(actions.ON_ERROR, this.onError, this);
+  DeviceEventEmitter.addListener(actions.ON_CONNECTED, this.onConnected, this);
+  DeviceEventEmitter.addListener(
+    actions.ON_DISCONNECTED,
+    this.onDisconnected,
+    this
+  );
+  DeviceEventEmitter.addListener(actions.ON_READ_DATA, this.onReadData, this);
+}
+```
+
+**Set Serialport Settings**
+
+```javascript
+componentDidMount() {
+  //.
+  // Set Your Callback Methods in here
+  //.
+  RNSerialport.setReturnedDataType(definitions.RETURNED_DATA_TYPES.HEXSTRING);
+  RNSerialport.setAutoConnect(true);
+  RNSerialport.setAutoConnectBaudRate(9600);
+  RNSerialport.startUsbService();
+  //Started usb listener
+}
+```
+**Some precautions**
+
+```javascript
+componentWillUnmount = async() => {
+  DeviceEventEmitter.removeAllListeners();
+  const isOpen = await RNSerialport.isOpen();
+  if (isOpen) {
+    Alert.alert("isOpen", isOpen);
+    RNSerialport.disconnect();
+  }
+  RNSerialport.stopUsbService();
+}
+```
+
+_Installation Successfuly_
+
+[See for methods](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods)
 
 ```javascript
 import { DeviceEventEmitter } from "react-native";
@@ -52,15 +126,22 @@ export default class App extends Component<Props> {
       this
     );
     RNSerialport.setInterface(-1); //default -1
-    RNSerialport.setReturnedDataType(definitions.RETURNED_DATA_TYPES.HEXSTRING); //default INT ARRAY
+    RNSerialport.setReturnedDataType(definitions.RETURNED_DATA_TYPES.HEXSTRING); //default INTARRAY
     RNSerialport.setAutoConnectBaudRate(9600)
     RNSerialport.setAutoConnect(true) // must be true for auto connect
     RNSerialport.startUsbService(); //start usb listener
   }
 
-  componentWillUnmount() {
-    RNSerialport.stopUsbService(); // must be before removeAllListeners();
+  componentWillUnmount = async() => {
     DeviceEventEmitter.removeAllListeners();
+    RNSerialport.isOpen(isOpen => {
+      if(isOpen) {
+        RNSerialport.disconnect();
+        RNSerialport.stopUsbService();
+      } else {
+        RNSerialport.stopUsbService();
+      }
+    });
   }
 
   /* BEGIN Listener Methods */
