@@ -72,6 +72,8 @@ componentWillUnmount = async() => {
 
 _Installation Successfuly_
 
+### Full Example
+
 [See for methods](https://github.com/melihyarikkaya/react-native-serialport/wiki/Methods)
 
 ```javascript
