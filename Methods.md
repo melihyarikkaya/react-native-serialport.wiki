@@ -414,7 +414,7 @@ RNSerialport.setFlowControl(definitions.FLOW_CONTROLS.FLOW_CONTROL_OFF)
 
 ### loadDefaultConnectionSetting
  _Loads the default settings_
-> Defaults:
+> Defaults:  
 > DATA_BIT: DATA_BITS_8  
 > STOP_BIT: STOP_BITS_1  
 > PARITY: PARITY_NONE  
