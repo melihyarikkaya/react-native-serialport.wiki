@@ -275,6 +275,9 @@ RNSerialport.setReturnedDataType(
 
 ### setDriver
  _Changes the driver_
+
+[Why it is necessary?](https://github.com/felHR85/UsbSerial/wiki/3.-Create-UsbSerialDevice#using-createusbserialdevice-method-specifying-the-driver)
+
 > Default: AUTO
 
 Params:
